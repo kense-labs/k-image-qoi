@@ -1,0 +1,8 @@
+{
+  "scope": "纯 K QOI (Quite OK Image) 轻量无损编解码器，真实解码 qoif 14 字节头、QOI_OP_RGB/RGBA/RUN 操作码与 8 字节结束标记，核对解码像素总数。",
+  "domain": "宽高、通道(3/4/5)、运行长度解码与尾标完整度共 32 组 QOI 码流验证。",
+  "mutant": [
+    "    if decoded_pixels != total_pixels {",
+    "    if decoded_pixels > total_pixels {"
+  ]
+}
