@@ -1,7 +1,7 @@
 namespace image_qoi;
 
 import std;
-import .internal.core;
+import .internal.image_qoi_core;
 
 struct QoiDecodeResult {
     ok:          bool = false,
@@ -23,15 +23,15 @@ fn qoi_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn encode_solid_fixture(width: i64, height: i64, channels: i64, r: u8, g: u8, b: u8, short_run: bool, valid_end: bool) -> u8[>..] {
-    return core::encode_solid_qoi(width, height, channels, r, g, b, short_run, valid_end);
+    return image_qoi_core::encode_solid_qoi(width, height, channels, r, g, b, short_run, valid_end);
 }
 
 fn decode_qoi(data: const u8[:]) -> QoiDecodeResult {
     if data.len < 22 || data[0] != 113 || data[1] != 111 || data[2] != 105 || data[3] != 102 {
         return QoiDecodeResult { ok: false, rc: 1, .. };
     }
-    let w = core::u32_be(data, 4);
-    let h = core::u32_be(data, 8);
+    let w = image_qoi_core::u32_be(data, 4);
+    let h = image_qoi_core::u32_be(data, 8);
     let ch = data[12] as i64;
     let cs = data[13] as i64;
     if w <= 0 || h <= 0 || w > 4096 || h > 4096 || (ch != 3 && ch != 4) || (cs != 0 && cs != 1) {

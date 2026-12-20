@@ -1,4 +1,4 @@
-namespace core;
+namespace image_qoi_core;
 
 import std;
 
