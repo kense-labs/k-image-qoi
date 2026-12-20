@@ -1,6 +1,6 @@
 # k-image-qoi
 
-K1411 · 轻量无损编码 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1411 · 轻量无损编码 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 纯 K QOI (Quite OK Image) 轻量无损编解码器，真实解码 qoif 14 字节头、QOI_OP_RGB/RGBA/RUN 操作码与 8 字节结束标记，核对解码像素总数。
 
@@ -11,7 +11,7 @@ K1411 · 轻量无损编码 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import image_qoi;`：
 
 ```sh
-k add kense-labs/k-image-qoi --version "^0.1.0"
+k add kense-labs/k-image-qoi --version "^0.1.1"
 k lock
 k audit
 ```
