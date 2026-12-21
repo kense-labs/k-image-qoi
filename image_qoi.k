@@ -13,7 +13,7 @@ struct QoiDecodeResult {
     checksum:    i64  = 0,
 }
 
-fn qoi_diagnostic(rc: i64) -> const u8[:] {
+inline fn qoi_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_qoif_header"; }
     if rc == 2 { return "invalid_dimensions_or_channels"; }
@@ -22,11 +22,11 @@ fn qoi_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_error";
 }
 
-fn encode_solid_fixture(width: i64, height: i64, channels: i64, r: u8, g: u8, b: u8, short_run: bool, valid_end: bool) -> u8[>..] {
+inline fn encode_solid_fixture(width: i64, height: i64, channels: i64, r: u8, g: u8, b: u8, short_run: bool, valid_end: bool) -> u8[>..] {
     return image_qoi_core::encode_solid_qoi(width, height, channels, r, g, b, short_run, valid_end);
 }
 
-fn decode_qoi(data: const u8[:]) -> QoiDecodeResult {
+inline fn decode_qoi(data: const u8[:]) -> QoiDecodeResult {
     if data.len < 22 || data[0] != 113 || data[1] != 111 || data[2] != 105 || data[3] != 102 {
         return QoiDecodeResult { ok: false, rc: 1, .. };
     }
